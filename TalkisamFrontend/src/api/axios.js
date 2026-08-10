@@ -1,9 +1,11 @@
 import axios from "axios";
 import { getToken, getType, logout } from "../auth";
 
-// the basic url for the url
+// Base URL for the API. In production set VITE_API_URL (e.g. the Render
+// backend URL like https://talkisam-api.onrender.com/api). Falls back to the
+// local backend for development.
 const api = axios.create({
-  baseURL: "http://localhost:5000/api",
+  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
 });
 
 
